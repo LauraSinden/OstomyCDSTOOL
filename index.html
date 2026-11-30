@@ -29,7 +29,6 @@
     .error { border: 1px solid #b42318; background: #fff4f2; color: #7a271a; }
     a { color: #0759a5; }
     button { font: inherit; padding: .55rem .9rem; }
-    @media (max-width:  thirtyrem) { .result { grid-template-columns: 1fr; gap: .2rem; } }
     @media (max-width: 30rem) { body { padding: 1.25rem .75rem; } .panel { padding: 1rem; } .result { grid-template-columns: 1fr; gap: .2rem; } }
   </style>
 </head>
@@ -214,13 +213,27 @@
           if (componentHasCode(component, "8462-4")) diastolic = component;
         });
       }
-      if (!systolic) systolic = newest(observations, "8480-6");
-      if (!diastolic) diastolic = newest(observations, "8462-4");
+      if (!systolic) systolic = newestTopLevel(observations, "8480-6");
+      if (!diastolic) diastolic = newestTopLevel(observations, "8462-4");
       var sys = componentQuantity(systolic);
       var dia = componentQuantity(diastolic);
       var value = sys && dia ? sys + " / " + dia : (sys || dia || "Not recorded");
       var dateSource = panel || systolic || diastolic;
       return { value: value, date: displayDate(dateSource) };
+    }
+
+    // This finds the newest separate systolic or diastolic Observation by its top-level code.
+    // It reads Observation.code and the Observation date; the student sees a separate result if no panel component exists.
+    function newestTopLevel(observations, code) {
+      var matches = observations.filter(function (item) {
+        return ((item.code && item.code.coding) || []).some(function (coding) {
+          return coding.system === "http://loinc.org" && coding.code === code;
+        });
+      });
+      matches.sort(function (a, b) {
+        return observationDate(b).localeCompare(observationDate(a));
+      });
+      return matches[0] || null;
     }
 
     // This checks whether a blood pressure component has the requested LOINC code.
