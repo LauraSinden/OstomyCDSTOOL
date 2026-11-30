@@ -180,6 +180,7 @@
     // This reads Observation.effectiveDateTime, or issued when no effective date exists.
     // The student should see the date associated with each result when the server supplies one.
     function observationDate(observation) {
+      if (!observation) return "";
       var effective = observation.effectiveDateTime || observation.issued || "";
       return typeof effective === "string" ? effective : "";
     }
