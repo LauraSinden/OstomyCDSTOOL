@@ -266,7 +266,7 @@
       }
       var height = newest(observations, "8302-2");
       var hdl = newest(observations, "2085-9");
-      var ldl = newest(observations, "13457-7");
+      var ldl = newest(observations, "18262-6") || newest(observations, "13457-7");
       setResult("height", height ? formatQuantity(height) : "Not recorded", height);
       var bp = bloodPressure(observations);
       setResult("bp", bp.value, null);
