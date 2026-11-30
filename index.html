@@ -137,9 +137,9 @@
     // It reads Bundle.entry[].resource and returns matching Observation resources for the four result rows.
     // The student should see only the signed-in patient's height, blood pressure, HDL, and LDL results.
     function loadObservations(client, patientId) {
-      var codes = ["8302-2", "85354-9", "8480-6", "8462-4", "2085-9", "13457-7"];
+      var codes = ["8302-2", "85354-9", "55284-4", "8480-6", "8462-4", "2085-9", "18262-6", "13457-7"];
       var query = "Observation?patient=" + encodeURIComponent(patientId)
-        + "&code=" + encodeURIComponent("http://loinc.org|" + codes.join(",http://loinc.org|"))
+        + "&code=" + encodeURIComponent(codes.join(","))
         + "&_sort=-date&_count=100";
       return client.request(query).then(function (bundle) {
         return ((bundle && bundle.entry) || []).map(function (entry) {
