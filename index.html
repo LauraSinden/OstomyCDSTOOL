@@ -148,6 +148,9 @@
         }).filter(function (resource) {
           return resource && resource.resourceType === "Observation";
         });
+      }).catch(function (error) {
+        showObservationError(error);
+        return [];
       });
     }
 
@@ -242,7 +245,9 @@
       document.getElementById("loading").hidden = true;
       document.getElementById("results").hidden = false;
       if (!observations.length) {
-        document.getElementById("empty-state").hidden = false;
+        if (document.getElementById("observation-error").hidden) {
+          document.getElementById("empty-state").hidden = false;
+        }
         return;
       }
       var height = newest(observations, "8302-2");
